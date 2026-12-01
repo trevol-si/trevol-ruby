@@ -96,6 +96,9 @@ module TrevolGenerado
     # El diseño fijado al emitir; null mientras está pendiente.
     attr_accessor :pdf_design
 
+    # La URL de cada archivo (la misma ruta `GET …/{id}/{archivo}`, con tu llave), o `null` mientras la DIAN no lo valida.
+    attr_accessor :file_urls
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -132,7 +135,8 @@ module TrevolGenerado
         :'origin_note' => :'origin_note',
         :'contingency' => :'contingency',
         :'pdf_design_id' => :'pdf_design_id',
-        :'pdf_design' => :'pdf_design'
+        :'pdf_design' => :'pdf_design',
+        :'file_urls' => :'file_urls'
       }
     end
 
@@ -182,7 +186,8 @@ module TrevolGenerado
         :'origin_note' => :'OriginNote',
         :'contingency' => :'EquivalentDocumentContingency',
         :'pdf_design_id' => :'String',
-        :'pdf_design' => :'PdfDesignApplied'
+        :'pdf_design' => :'PdfDesignApplied',
+        :'file_urls' => :'DocumentFileUrls'
       }
     end
 
@@ -200,7 +205,7 @@ module TrevolGenerado
         :'rounding',
         :'contingency',
         :'pdf_design_id',
-        :'pdf_design'
+        :'pdf_design',
       ])
     end
 
@@ -375,6 +380,10 @@ module TrevolGenerado
       if attributes.key?(:'pdf_design')
         self.pdf_design = attributes[:'pdf_design']
       end
+
+      if attributes.key?(:'file_urls')
+        self.file_urls = attributes[:'file_urls']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -430,7 +439,8 @@ module TrevolGenerado
           origin_note == o.origin_note &&
           contingency == o.contingency &&
           pdf_design_id == o.pdf_design_id &&
-          pdf_design == o.pdf_design
+          pdf_design == o.pdf_design &&
+          file_urls == o.file_urls
     end
 
     # @see the `==` method
@@ -442,7 +452,7 @@ module TrevolGenerado
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, object, environment, status, number, prefix, external_id, origin, cude, qr, issued_at, customer, items, payment, document_type, operation_type, totals, dian, delivery, created_at, updated_at, notes, period, references, allowance_charges, prepayments, rounding, withholdings, pos, extension, origin_note, contingency, pdf_design_id, pdf_design].hash
+      [id, object, environment, status, number, prefix, external_id, origin, cude, qr, issued_at, customer, items, payment, document_type, operation_type, totals, dian, delivery, created_at, updated_at, notes, period, references, allowance_charges, prepayments, rounding, withholdings, pos, extension, origin_note, contingency, pdf_design_id, pdf_design, file_urls].hash
     end
 
     # Builds the object from hash

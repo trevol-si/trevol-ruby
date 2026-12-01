@@ -4,15 +4,19 @@
 
 module TrevolGenerado
   module Tablas
-    VERSION = '0.7.0'
+    VERSION = '0.8.0'
     API_VERSION = '2026-11-28'
 
     # seguro: GET, preview, PATCH y todo POST/PUT con Idempotency-Key que no devuelva un secreto una sola vez. solo_429: el resto.
     # llave: api_o_administracion (tvl_, o tva_ con Trevol-Company y Trevol-Environment), administracion (solo tva_) o ninguna.
     OPERACIONES = [
+      { operation_id: 'acceptDianDocument', metodo: 'POST', ruta: '/dian_documents/{id}/accept', recurso: 'DianDocuments', idempotente: true, reintento: 'seguro', binario: nil, llave: 'api_o_administracion' },
+      { operation_id: 'acknowledgeDianDocument', metodo: 'POST', ruta: '/dian_documents/{id}/acknowledge', recurso: 'DianDocuments', idempotente: true, reintento: 'seguro', binario: nil, llave: 'api_o_administracion' },
       { operation_id: 'archivePdfDesign', metodo: 'POST', ruta: '/pdf_designs/{id}/archive', recurso: 'PdfDesigns', idempotente: false, reintento: 'solo_429', binario: nil, llave: 'api_o_administracion' },
       { operation_id: 'associateNumberingRange', metodo: 'POST', ruta: '/numbering_ranges/{id}/associate', recurso: 'NumberingRanges', idempotente: true, reintento: 'seguro', binario: nil, llave: 'api_o_administracion' },
       { operation_id: 'cancelNumberingRequest', metodo: 'POST', ruta: '/numbering_requests/{id}/cancel', recurso: 'NumberingRequests', idempotente: false, reintento: 'solo_429', binario: nil, llave: 'api_o_administracion' },
+      { operation_id: 'claimDianDocument', metodo: 'POST', ruta: '/dian_documents/{id}/claim', recurso: 'DianDocuments', idempotente: true, reintento: 'seguro', binario: nil, llave: 'api_o_administracion' },
+      { operation_id: 'confirmDianDocumentReceipt', metodo: 'POST', ruta: '/dian_documents/{id}/confirm_receipt', recurso: 'DianDocuments', idempotente: true, reintento: 'seguro', binario: nil, llave: 'api_o_administracion' },
       { operation_id: 'correctCreditNote', metodo: 'PUT', ruta: '/credit_notes/{id}', recurso: 'CreditNotes', idempotente: true, reintento: 'seguro', binario: nil, llave: 'api_o_administracion' },
       { operation_id: 'correctDebitNote', metodo: 'PUT', ruta: '/debit_notes/{id}', recurso: 'DebitNotes', idempotente: true, reintento: 'seguro', binario: nil, llave: 'api_o_administracion' },
       { operation_id: 'correctEquivalentDocument', metodo: 'PUT', ruta: '/equivalent_documents/{id}', recurso: 'EquivalentDocuments', idempotente: true, reintento: 'seguro', binario: nil, llave: 'api_o_administracion' },
@@ -33,6 +37,8 @@ module TrevolGenerado
       { operation_id: 'createEquivalentDocumentAdjustment', metodo: 'POST', ruta: '/equivalent_document_adjustments', recurso: 'EquivalentDocumentAdjustments', idempotente: true, reintento: 'seguro', binario: nil, llave: 'api_o_administracion' },
       { operation_id: 'createInvoice', metodo: 'POST', ruta: '/invoices', recurso: 'Invoices', idempotente: true, reintento: 'seguro', binario: nil, llave: 'api_o_administracion' },
       { operation_id: 'createInvoiceBatch', metodo: 'POST', ruta: '/invoice_batches', recurso: 'InvoiceBatches', idempotente: true, reintento: 'seguro', binario: nil, llave: 'api_o_administracion' },
+      { operation_id: 'createInvoiceCreditNote', metodo: 'POST', ruta: '/invoices/{id}/credit_notes', recurso: 'Invoices', idempotente: true, reintento: 'seguro', binario: nil, llave: 'api_o_administracion' },
+      { operation_id: 'createInvoiceTacitAcceptance', metodo: 'POST', ruta: '/invoices/{id}/tacit_acceptance', recurso: 'Invoices', idempotente: true, reintento: 'seguro', binario: nil, llave: 'api_o_administracion' },
       { operation_id: 'createNumberingRequest', metodo: 'POST', ruta: '/numbering_requests', recurso: 'NumberingRequests', idempotente: true, reintento: 'seguro', binario: nil, llave: 'api_o_administracion' },
       { operation_id: 'createPaperNumberingRange', metodo: 'POST', ruta: '/paper_numbering_ranges', recurso: 'PaperNumberingRanges', idempotente: true, reintento: 'seguro', binario: nil, llave: 'api_o_administracion' },
       { operation_id: 'createPayroll', metodo: 'POST', ruta: '/payrolls', recurso: 'Payrolls', idempotente: true, reintento: 'seguro', binario: nil, llave: 'api_o_administracion' },
@@ -189,7 +195,8 @@ module TrevolGenerado
       { operation_id: 'updatePdfDesign', metodo: 'PATCH', ruta: '/pdf_designs/{id}', recurso: 'PdfDesigns', idempotente: false, reintento: 'seguro', binario: nil, llave: 'api_o_administracion' },
       { operation_id: 'updatePdfSettings', metodo: 'PATCH', ruta: '/company/pdf_settings', recurso: 'CompanySettings', idempotente: false, reintento: 'seguro', binario: nil, llave: 'api_o_administracion' },
       { operation_id: 'updateProduct', metodo: 'PATCH', ruta: '/products/{id}', recurso: 'Products', idempotente: false, reintento: 'seguro', binario: nil, llave: 'api_o_administracion' },
-      { operation_id: 'updateWebhookEndpoint', metodo: 'PATCH', ruta: '/webhook_endpoints/{id}', recurso: 'WebhookEndpoints', idempotente: false, reintento: 'seguro', binario: nil, llave: 'api_o_administracion' }
+      { operation_id: 'updateWebhookEndpoint', metodo: 'PATCH', ruta: '/webhook_endpoints/{id}', recurso: 'WebhookEndpoints', idempotente: false, reintento: 'seguro', binario: nil, llave: 'api_o_administracion' },
+      { operation_id: 'voidInvoice', metodo: 'POST', ruta: '/invoices/{id}/void', recurso: 'Invoices', idempotente: true, reintento: 'seguro', binario: nil, llave: 'api_o_administracion' }
     ].freeze
 
     # El nombre de cada etiqueta del SDK (un recurso del cliente por etiqueta, en snake_case).

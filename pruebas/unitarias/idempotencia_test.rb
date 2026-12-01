@@ -11,7 +11,7 @@ class IdempotenciaTest < Minitest::Test
     b.trevol.invoices.create_invoice(ENTRADA_FACTURA)
     claves = b.peticiones.map { |p| p[:cabeceras]['idempotency-key'] }
     assert_equal 3, claves.size
-    assert_equal ['00000000-0000-4000-8000-000000000001'], claves.uniq
+    assert_equal ['trevol-sdk:00000000-0000-4000-8000-000000000001'], claves.uniq
     assert_equal 1, b.peticiones.map { |p| p[:cuerpo] }.uniq.size # el cuerpo viaja entero en cada intento
     assert_includes b.peticiones[2][:cuerpo].delete(' '), '"external_id":"VENTA-2026-000123"'
     assert_equal 2, b.esperas.size
@@ -34,7 +34,7 @@ class IdempotenciaTest < Minitest::Test
   def test_la_lleva_el_error_para_reintentar_mas_tarde_con_la_misma
     b = banco(problema(422, 'dian_rejected'))
     e = assert_raises(Trevol::DianRejectedError) { b.trevol.invoices.create_invoice(ENTRADA_FACTURA) }
-    assert_equal '00000000-0000-4000-8000-000000000001', e.idempotency_key
+    assert_equal 'trevol-sdk:00000000-0000-4000-8000-000000000001', e.idempotency_key
   end
 
   def test_crear_corregir_y_la_recarga_la_llevan_el_resto_no

@@ -80,6 +80,9 @@ module TrevolGenerado
 
     attr_accessor :support_document
 
+    # La URL de cada archivo (la misma ruta `GET …/{id}/{archivo}`, con tu llave), o `null` mientras la DIAN no lo valida.
+    attr_accessor :file_urls
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -109,7 +112,8 @@ module TrevolGenerado
         :'allowance_charges' => :'allowance_charges',
         :'concept' => :'concept',
         :'description' => :'description',
-        :'support_document' => :'support_document'
+        :'support_document' => :'support_document',
+        :'file_urls' => :'file_urls'
       }
     end
 
@@ -152,7 +156,8 @@ module TrevolGenerado
         :'allowance_charges' => :'Array<AllowanceCharge>',
         :'concept' => :'String',
         :'description' => :'String',
-        :'support_document' => :'SupportDocumentReference'
+        :'support_document' => :'SupportDocumentReference',
+        :'file_urls' => :'SupportDocumentFileUrls'
       }
     end
 
@@ -309,6 +314,10 @@ module TrevolGenerado
       if attributes.key?(:'support_document')
         self.support_document = attributes[:'support_document']
       end
+
+      if attributes.key?(:'file_urls')
+        self.file_urls = attributes[:'file_urls']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -357,7 +366,8 @@ module TrevolGenerado
           allowance_charges == o.allowance_charges &&
           concept == o.concept &&
           description == o.description &&
-          support_document == o.support_document
+          support_document == o.support_document &&
+          file_urls == o.file_urls
     end
 
     # @see the `==` method
@@ -369,7 +379,7 @@ module TrevolGenerado
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, object, environment, simulated, status, number, prefix, external_id, origin, qr, issued_at, items, payment, currency, totals, dian, delivery, created_at, updated_at, cuds, seller, notes, references, allowance_charges, concept, description, support_document].hash
+      [id, object, environment, simulated, status, number, prefix, external_id, origin, qr, issued_at, items, payment, currency, totals, dian, delivery, created_at, updated_at, cuds, seller, notes, references, allowance_charges, concept, description, support_document, file_urls].hash
     end
 
     # Builds the object from hash

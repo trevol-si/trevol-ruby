@@ -78,6 +78,9 @@ module TrevolGenerado
 
     attr_accessor :adjustment_note
 
+    # La URL de cada archivo (la misma ruta `GET …/{id}/{archivo}`, con tu llave), o `null` mientras la DIAN no lo valida.
+    attr_accessor :file_urls
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -106,7 +109,8 @@ module TrevolGenerado
         :'references' => :'references',
         :'allowance_charges' => :'allowance_charges',
         :'transmission' => :'transmission',
-        :'adjustment_note' => :'adjustment_note'
+        :'adjustment_note' => :'adjustment_note',
+        :'file_urls' => :'file_urls'
       }
     end
 
@@ -148,7 +152,8 @@ module TrevolGenerado
         :'references' => :'References',
         :'allowance_charges' => :'Array<AllowanceCharge>',
         :'transmission' => :'String',
-        :'adjustment_note' => :'SupportAdjustmentReference'
+        :'adjustment_note' => :'SupportAdjustmentReference',
+        :'file_urls' => :'SupportDocumentFileUrls'
       }
     end
 
@@ -163,7 +168,7 @@ module TrevolGenerado
         :'totals',
         :'updated_at',
         :'cuds',
-        :'adjustment_note'
+        :'adjustment_note',
       ])
     end
 
@@ -302,6 +307,10 @@ module TrevolGenerado
       if attributes.key?(:'adjustment_note')
         self.adjustment_note = attributes[:'adjustment_note']
       end
+
+      if attributes.key?(:'file_urls')
+        self.file_urls = attributes[:'file_urls']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -349,7 +358,8 @@ module TrevolGenerado
           references == o.references &&
           allowance_charges == o.allowance_charges &&
           transmission == o.transmission &&
-          adjustment_note == o.adjustment_note
+          adjustment_note == o.adjustment_note &&
+          file_urls == o.file_urls
     end
 
     # @see the `==` method
@@ -361,7 +371,7 @@ module TrevolGenerado
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, object, environment, simulated, status, number, prefix, external_id, origin, qr, issued_at, items, payment, currency, totals, dian, delivery, created_at, updated_at, cuds, seller, notes, references, allowance_charges, transmission, adjustment_note].hash
+      [id, object, environment, simulated, status, number, prefix, external_id, origin, qr, issued_at, items, payment, currency, totals, dian, delivery, created_at, updated_at, cuds, seller, notes, references, allowance_charges, transmission, adjustment_note, file_urls].hash
     end
 
     # Builds the object from hash

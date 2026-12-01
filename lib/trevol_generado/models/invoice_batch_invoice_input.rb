@@ -14,9 +14,9 @@ require 'date'
 require 'time'
 
 module TrevolGenerado
-  # El cuerpo de `POST /v1/invoices` (los campos y las reglas de InvoiceInput) más su `idempotency_key`. Sin `contingency` (la 03 va sola). Cada factura puede elegir su numeración con `numbering`; si no sirve, esa factura queda `failed` sin numerarse.
+  # El cuerpo de `POST /v1/invoices` (los campos y las reglas de InvoiceInput) y, si quieres, su `idempotency_key`. Sin `contingency` (la 03 va sola). Cada factura puede elegir su numeración con `numbering`; si no sirve, esa factura queda `failed` sin numerarse.
   class InvoiceBatchInvoiceInput < ApiModelBase
-    # La Idempotency-Key de ESTA factura (la misma que usarías en POST /v1/invoices): única en el lote y distinta de la del lote.
+    # Opcional: la Idempotency-Key de ESTA factura (la misma que usarías en POST /v1/invoices), única en el lote y distinta de la del lote. Sin ella, la factura usa su `external_id` como clave (como POST /v1/invoices).
     attr_accessor :idempotency_key
 
     attr_accessor :external_id
@@ -164,8 +164,6 @@ module TrevolGenerado
 
       if attributes.key?(:'idempotency_key')
         self.idempotency_key = attributes[:'idempotency_key']
-      else
-        self.idempotency_key = nil
       end
 
       if attributes.key?(:'external_id')
@@ -270,10 +268,6 @@ module TrevolGenerado
     def list_invalid_properties
       warn '[DEPRECATED] the `list_invalid_properties` method is obsolete'
       invalid_properties = Array.new
-      if @idempotency_key.nil?
-        invalid_properties.push('invalid value for "idempotency_key", idempotency_key cannot be nil.')
-      end
-
       if @items.nil?
         invalid_properties.push('invalid value for "items", items cannot be nil.')
       end
@@ -285,19 +279,8 @@ module TrevolGenerado
     # @return true if the model is valid
     def valid?
       warn '[DEPRECATED] the `valid?` method is obsolete'
-      return false if @idempotency_key.nil?
       return false if @items.nil?
       true
-    end
-
-    # Custom attribute writer method with validation
-    # @param [Object] idempotency_key Value to be assigned
-    def idempotency_key=(idempotency_key)
-      if idempotency_key.nil?
-        fail ArgumentError, 'idempotency_key cannot be nil'
-      end
-
-      @idempotency_key = idempotency_key
     end
 
     # Custom attribute writer method with validation

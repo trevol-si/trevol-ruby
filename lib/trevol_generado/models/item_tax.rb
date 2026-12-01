@@ -15,7 +15,7 @@ require 'time'
 
 module TrevolGenerado
   class ItemTax < ApiModelBase
-    # Código (texto).
+    # Código (texto). También su nombre: `iva` (01), `ic` (02), `ica` (03), `inc` (04), `inc_bolsas` (22), `ibua` (34), `icui` (35).
     attr_accessor :code
 
     # Tarifa en % (ICA y ReteICA: por mil).

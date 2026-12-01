@@ -260,7 +260,7 @@ class AdministracionTest < Minitest::Test
     datos = Ayudas.datos('operaciones.json').to_h { |o| [o['operationId'], o['llave']] }
     tabla = TrevolGenerado::Tablas::OPERACIONES.to_h { |o| [o[:operation_id], o[:llave]] }
     assert_equal datos, tabla
-    assert_equal({ 'administracion' => 10, 'api_o_administracion' => 169, 'ninguna' => 1 }, tabla.values.tally) # 0.4.0: + 19; 0.6.0: + 2
+    assert_equal({ 'administracion' => 10, 'api_o_administracion' => 176, 'ninguna' => 1 }, tabla.values.tally) # 0.4.0: + 19; 0.6.0: + 2; 0.8.0: + 7
   end
 
   def test_una_ruta_que_la_tabla_no_conoce_se_clasifica_por_su_forma
@@ -277,7 +277,7 @@ class AdministracionTest < Minitest::Test
     p = b.peticiones[0]
     assert_equal ['POST', '/v1/account/companies'], [p[:metodo], p[:ruta]]
     assert_equal({ 'nit' => '901234567', 'name' => 'FERRETERÍA EL ROBLE SAS' }, JSON.parse(p[:cuerpo]))
-    assert_equal '00000000-0000-4000-8000-000000000001', p[:cabeceras]['idempotency-key']
+    assert_equal 'trevol-sdk:00000000-0000-4000-8000-000000000001', p[:cabeceras]['idempotency-key']
     sin_cabeceras_de_empresa(p[:cabeceras])
   end
 
@@ -382,7 +382,7 @@ class AdministracionTest < Minitest::Test
     e = assert_raises(Trevol::ConflictError) { b.trevol.account.create_account_company({ nit: '901234567' }) }
     assert_equal ['company_exists', 409], [e.code, e.status]
     assert_equal compania['id'], e.problem[:company][:id]
-    assert_equal '00000000-0000-4000-8000-000000000001', e.idempotency_key
+    assert_equal 'trevol-sdk:00000000-0000-4000-8000-000000000001', e.idempotency_key
     assert_equal 1, b.peticiones.size
   end
 

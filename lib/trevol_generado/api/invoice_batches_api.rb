@@ -23,7 +23,7 @@ module TrevolGenerado
     # Emite de 1 a 50 facturas en una llamada: responde `202` enseguida y Trevol las valida (las que no pasan quedan `failed`, sin gastar número), las numera y las envía a la DIAN de a una, en segundo plano. Cada factura lleva su `idempotency_key` (la de `POST /v1/invoices`); la `Idempotency-Key` del encabezado es la del lote. Consume un envío por factura, todo o nada. Sin notas ni facturas de papel (03).
     # @param invoice_batch_input [InvoiceBatchInput] 
     # @param [Hash] opts the optional parameters
-    # @option opts [String] :idempotency_key Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días).
+    # @option opts [String] :idempotency_key Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave.
     # @return [InvoiceBatch]
     def create_invoice_batch(invoice_batch_input, opts = {})
       data, _status_code, _headers = create_invoice_batch_with_http_info(invoice_batch_input, opts)
@@ -34,7 +34,7 @@ module TrevolGenerado
     # Emite de 1 a 50 facturas en una llamada: responde &#x60;202&#x60; enseguida y Trevol las valida (las que no pasan quedan &#x60;failed&#x60;, sin gastar número), las numera y las envía a la DIAN de a una, en segundo plano. Cada factura lleva su &#x60;idempotency_key&#x60; (la de &#x60;POST /v1/invoices&#x60;); la &#x60;Idempotency-Key&#x60; del encabezado es la del lote. Consume un envío por factura, todo o nada. Sin notas ni facturas de papel (03).
     # @param invoice_batch_input [InvoiceBatchInput] 
     # @param [Hash] opts the optional parameters
-    # @option opts [String] :idempotency_key Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días).
+    # @option opts [String] :idempotency_key Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave.
     # @return [Array<(InvoiceBatch, Integer, Hash)>] InvoiceBatch data, response status code and response headers
     def create_invoice_batch_with_http_info(invoice_batch_input, opts = {})
       if @api_client.config.debugging

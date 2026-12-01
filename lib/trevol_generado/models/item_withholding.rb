@@ -15,7 +15,7 @@ require 'time'
 
 module TrevolGenerado
   class ItemWithholding < ApiModelBase
-    # Código (texto).
+    # Código (texto). También su nombre: `reteiva` (05), `reterenta` (06), `reteica` (07).
     attr_accessor :code
 
     # Tarifa en % (ICA y ReteICA: por mil).

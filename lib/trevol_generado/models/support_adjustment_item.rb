@@ -39,6 +39,9 @@ module TrevolGenerado
 
     attr_accessor :standard_code
 
+    # Atajo del IVA: `\"vat\": 19` es lo mismo que `\"taxes\": [{\"code\": \"01\", \"rate\": 19}]` (19, 5 o 0). Se suma a los demás impuestos de `taxes`; no mandes el IVA en los dos. Solo al crear: la respuesta lo trae en `taxes`.
+    attr_accessor :vat
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -50,7 +53,8 @@ module TrevolGenerado
         :'taxes' => :'taxes',
         :'discounts' => :'discounts',
         :'charges' => :'charges',
-        :'standard_code' => :'standard_code'
+        :'standard_code' => :'standard_code',
+        :'vat' => :'vat'
       }
     end
 
@@ -75,7 +79,8 @@ module TrevolGenerado
         :'taxes' => :'Array<SupportItemTax>',
         :'discounts' => :'Array<ItemAllowance>',
         :'charges' => :'Array<SupportItemCharge>',
-        :'standard_code' => :'StandardCode'
+        :'standard_code' => :'StandardCode',
+        :'vat' => :'String'
       }
     end
 
@@ -158,6 +163,10 @@ module TrevolGenerado
       if attributes.key?(:'standard_code')
         self.standard_code = attributes[:'standard_code']
       end
+
+      if attributes.key?(:'vat')
+        self.vat = attributes[:'vat']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -233,7 +242,8 @@ module TrevolGenerado
           taxes == o.taxes &&
           discounts == o.discounts &&
           charges == o.charges &&
-          standard_code == o.standard_code
+          standard_code == o.standard_code &&
+          vat == o.vat
     end
 
     # @see the `==` method
@@ -245,7 +255,7 @@ module TrevolGenerado
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [code, description, unit, quantity, unit_price, taxes, discounts, charges, standard_code].hash
+      [code, description, unit, quantity, unit_price, taxes, discounts, charges, standard_code, vat].hash
     end
 
     # Builds the object from hash

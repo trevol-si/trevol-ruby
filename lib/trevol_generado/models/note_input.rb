@@ -44,7 +44,7 @@ module TrevolGenerado
     # true = redondeo al peso; o un valor entre -2.00 y 2.00. (Un booleano o un decimal con punto.)
     attr_accessor :rounding
 
-    # Concepto de corrección: NC 1–6, ND 1–4.
+    # Concepto de corrección: NC 1–6, ND 1–4. En la nota crédito también su nombre: `return` (1), `void` (2), `discount` (3), `price_adjustment` (4), `early_payment_discount` (5), `volume_discount` (6); en la débito: `interest` (1), `expenses` (2), `value_change` (3), `other` (4).
     attr_accessor :concept
 
     attr_accessor :description

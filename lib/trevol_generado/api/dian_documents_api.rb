@@ -19,6 +19,302 @@ module TrevolGenerado
     def initialize(api_client = ApiClient.default)
       @api_client = api_client
     end
+    # Aceptar una factura recibida (033)
+    # Envía el evento 033 sobre esta factura RECIBIDA (de `GET /v1/dian_documents`, `direction: received`): Trevol arma `POST /v1/radian_events` con su CUFE, su número y su emisor, y responde como esa operación. La DIAN pide el orden: acuse (030) → recibo del bien (032) → aceptación (033) o reclamo (031). Repetirlo devuelve el mismo evento. 409 `invalid_state` si el documento no es una factura recibida.
+    # @param id [String] El id del documento recibido (&#x60;ddoc_…&#x60;).
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave.
+    # @option opts [RadianActionInput] :radian_action_input 
+    # @return [RadianEvent]
+    def accept_dian_document(id, opts = {})
+      data, _status_code, _headers = accept_dian_document_with_http_info(id, opts)
+      data
+    end
+
+    # Aceptar una factura recibida (033)
+    # Envía el evento 033 sobre esta factura RECIBIDA (de &#x60;GET /v1/dian_documents&#x60;, &#x60;direction: received&#x60;): Trevol arma &#x60;POST /v1/radian_events&#x60; con su CUFE, su número y su emisor, y responde como esa operación. La DIAN pide el orden: acuse (030) → recibo del bien (032) → aceptación (033) o reclamo (031). Repetirlo devuelve el mismo evento. 409 &#x60;invalid_state&#x60; si el documento no es una factura recibida.
+    # @param id [String] El id del documento recibido (&#x60;ddoc_…&#x60;).
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave.
+    # @option opts [RadianActionInput] :radian_action_input 
+    # @return [Array<(RadianEvent, Integer, Hash)>] RadianEvent data, response status code and response headers
+    def accept_dian_document_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: DianDocumentsApi.accept_dian_document ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling DianDocumentsApi.accept_dian_document"
+      end
+      # resource path
+      local_var_path = '/dian_documents/{id}/accept'.sub('{id}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json', 'application/problem+json']) unless header_params['Accept']
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'radian_action_input'])
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'RadianEvent'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['llave']
+
+      new_options = opts.merge(
+        :operation => :"DianDocumentsApi.accept_dian_document",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: DianDocumentsApi#accept_dian_document\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Acusar recibo de una factura recibida (030)
+    # Envía el evento 030 sobre esta factura RECIBIDA (de `GET /v1/dian_documents`, `direction: received`): Trevol arma `POST /v1/radian_events` con su CUFE, su número y su emisor, y responde como esa operación. La DIAN pide el orden: acuse (030) → recibo del bien (032) → aceptación (033) o reclamo (031). Repetirlo devuelve el mismo evento. 409 `invalid_state` si el documento no es una factura recibida.
+    # @param id [String] El id del documento recibido (&#x60;ddoc_…&#x60;).
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave.
+    # @option opts [RadianActionInput] :radian_action_input 
+    # @return [RadianEvent]
+    def acknowledge_dian_document(id, opts = {})
+      data, _status_code, _headers = acknowledge_dian_document_with_http_info(id, opts)
+      data
+    end
+
+    # Acusar recibo de una factura recibida (030)
+    # Envía el evento 030 sobre esta factura RECIBIDA (de &#x60;GET /v1/dian_documents&#x60;, &#x60;direction: received&#x60;): Trevol arma &#x60;POST /v1/radian_events&#x60; con su CUFE, su número y su emisor, y responde como esa operación. La DIAN pide el orden: acuse (030) → recibo del bien (032) → aceptación (033) o reclamo (031). Repetirlo devuelve el mismo evento. 409 &#x60;invalid_state&#x60; si el documento no es una factura recibida.
+    # @param id [String] El id del documento recibido (&#x60;ddoc_…&#x60;).
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave.
+    # @option opts [RadianActionInput] :radian_action_input 
+    # @return [Array<(RadianEvent, Integer, Hash)>] RadianEvent data, response status code and response headers
+    def acknowledge_dian_document_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: DianDocumentsApi.acknowledge_dian_document ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling DianDocumentsApi.acknowledge_dian_document"
+      end
+      # resource path
+      local_var_path = '/dian_documents/{id}/acknowledge'.sub('{id}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json', 'application/problem+json']) unless header_params['Accept']
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'radian_action_input'])
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'RadianEvent'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['llave']
+
+      new_options = opts.merge(
+        :operation => :"DianDocumentsApi.acknowledge_dian_document",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: DianDocumentsApi#acknowledge_dian_document\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Reclamar una factura recibida (031)
+    # Envía el evento 031 sobre esta factura RECIBIDA (de `GET /v1/dian_documents`, `direction: received`): Trevol arma `POST /v1/radian_events` con su CUFE, su número y su emisor, y responde como esa operación. La DIAN pide el orden: acuse (030) → recibo del bien (032) → aceptación (033) o reclamo (031). Repetirlo devuelve el mismo evento. 409 `invalid_state` si el documento no es una factura recibida.
+    # @param id [String] El id del documento recibido (&#x60;ddoc_…&#x60;).
+    # @param radian_claim_input [RadianClaimInput] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave.
+    # @return [RadianEvent]
+    def claim_dian_document(id, radian_claim_input, opts = {})
+      data, _status_code, _headers = claim_dian_document_with_http_info(id, radian_claim_input, opts)
+      data
+    end
+
+    # Reclamar una factura recibida (031)
+    # Envía el evento 031 sobre esta factura RECIBIDA (de &#x60;GET /v1/dian_documents&#x60;, &#x60;direction: received&#x60;): Trevol arma &#x60;POST /v1/radian_events&#x60; con su CUFE, su número y su emisor, y responde como esa operación. La DIAN pide el orden: acuse (030) → recibo del bien (032) → aceptación (033) o reclamo (031). Repetirlo devuelve el mismo evento. 409 &#x60;invalid_state&#x60; si el documento no es una factura recibida.
+    # @param id [String] El id del documento recibido (&#x60;ddoc_…&#x60;).
+    # @param radian_claim_input [RadianClaimInput] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave.
+    # @return [Array<(RadianEvent, Integer, Hash)>] RadianEvent data, response status code and response headers
+    def claim_dian_document_with_http_info(id, radian_claim_input, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: DianDocumentsApi.claim_dian_document ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling DianDocumentsApi.claim_dian_document"
+      end
+      # verify the required parameter 'radian_claim_input' is set
+      if @api_client.config.client_side_validation && radian_claim_input.nil?
+        fail ArgumentError, "Missing the required parameter 'radian_claim_input' when calling DianDocumentsApi.claim_dian_document"
+      end
+      # resource path
+      local_var_path = '/dian_documents/{id}/claim'.sub('{id}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json', 'application/problem+json']) unless header_params['Accept']
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(radian_claim_input)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'RadianEvent'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['llave']
+
+      new_options = opts.merge(
+        :operation => :"DianDocumentsApi.claim_dian_document",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: DianDocumentsApi#claim_dian_document\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Confirmar el recibo del bien o servicio (032)
+    # Envía el evento 032 sobre esta factura RECIBIDA (de `GET /v1/dian_documents`, `direction: received`): Trevol arma `POST /v1/radian_events` con su CUFE, su número y su emisor, y responde como esa operación. La DIAN pide el orden: acuse (030) → recibo del bien (032) → aceptación (033) o reclamo (031). Repetirlo devuelve el mismo evento. 409 `invalid_state` si el documento no es una factura recibida.
+    # @param id [String] El id del documento recibido (&#x60;ddoc_…&#x60;).
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave.
+    # @option opts [RadianActionInput] :radian_action_input 
+    # @return [RadianEvent]
+    def confirm_dian_document_receipt(id, opts = {})
+      data, _status_code, _headers = confirm_dian_document_receipt_with_http_info(id, opts)
+      data
+    end
+
+    # Confirmar el recibo del bien o servicio (032)
+    # Envía el evento 032 sobre esta factura RECIBIDA (de &#x60;GET /v1/dian_documents&#x60;, &#x60;direction: received&#x60;): Trevol arma &#x60;POST /v1/radian_events&#x60; con su CUFE, su número y su emisor, y responde como esa operación. La DIAN pide el orden: acuse (030) → recibo del bien (032) → aceptación (033) o reclamo (031). Repetirlo devuelve el mismo evento. 409 &#x60;invalid_state&#x60; si el documento no es una factura recibida.
+    # @param id [String] El id del documento recibido (&#x60;ddoc_…&#x60;).
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave.
+    # @option opts [RadianActionInput] :radian_action_input 
+    # @return [Array<(RadianEvent, Integer, Hash)>] RadianEvent data, response status code and response headers
+    def confirm_dian_document_receipt_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: DianDocumentsApi.confirm_dian_document_receipt ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling DianDocumentsApi.confirm_dian_document_receipt"
+      end
+      # resource path
+      local_var_path = '/dian_documents/{id}/confirm_receipt'.sub('{id}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json', 'application/problem+json']) unless header_params['Accept']
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'radian_action_input'])
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'RadianEvent'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['llave']
+
+      new_options = opts.merge(
+        :operation => :"DianDocumentsApi.confirm_dian_document_receipt",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: DianDocumentsApi#confirm_dian_document_receipt\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Bajar el PDF de la DIAN de un documento
     # El PDF oficial de la DIAN de un documento, cuando está listo (200 `application/pdf`). Bajarlo no se cobra. Si todavía viene en camino: 409 `file_unavailable` reintentable con `reason: pending` y `Retry-After` (o mira `pdf_status`). Si no se ha pedido (o venció a los 90 días): 409 `file_unavailable` con `reason: not_requested`; pídelo con POST /v1/dian_documents/{id}/pdf. Si la DIAN no lo entregó: 503 `dian_unavailable` (pídelo otra vez) o 409 `file_unavailable` con `reason: dian_failed` (la DIAN no tiene el PDF de ese documento); en los dos casos no se cobró. Solo producción; lo emitido exige `customers:read`.
     # @param id [String] 

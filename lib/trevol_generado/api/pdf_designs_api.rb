@@ -86,7 +86,7 @@ module TrevolGenerado
     # Crea un diseño desde una plantilla, con el color, la letra y el logo de la empresa. Antes de guardarlo revisamos que quepa en todos los documentos de su formato con los datos de tu empresa (422 `pdf_design_invalid` si no). Hasta 20 diseños activos por empresa. Solo llaves de escritura de producción (`tvl_live_`), con el permiso del titular en la app, e `Idempotency-Key`.
     # @param pdf_design_input [PdfDesignInput] 
     # @param [Hash] opts the optional parameters
-    # @option opts [String] :idempotency_key Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días).
+    # @option opts [String] :idempotency_key Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave.
     # @return [PdfDesign]
     def create_pdf_design(pdf_design_input, opts = {})
       data, _status_code, _headers = create_pdf_design_with_http_info(pdf_design_input, opts)
@@ -97,7 +97,7 @@ module TrevolGenerado
     # Crea un diseño desde una plantilla, con el color, la letra y el logo de la empresa. Antes de guardarlo revisamos que quepa en todos los documentos de su formato con los datos de tu empresa (422 &#x60;pdf_design_invalid&#x60; si no). Hasta 20 diseños activos por empresa. Solo llaves de escritura de producción (&#x60;tvl_live_&#x60;), con el permiso del titular en la app, e &#x60;Idempotency-Key&#x60;.
     # @param pdf_design_input [PdfDesignInput] 
     # @param [Hash] opts the optional parameters
-    # @option opts [String] :idempotency_key Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días).
+    # @option opts [String] :idempotency_key Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave.
     # @return [Array<(PdfDesign, Integer, Hash)>] PdfDesign data, response status code and response headers
     def create_pdf_design_with_http_info(pdf_design_input, opts = {})
       if @api_client.config.debugging

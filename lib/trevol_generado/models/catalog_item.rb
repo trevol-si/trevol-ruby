@@ -72,6 +72,9 @@ module TrevolGenerado
     # Propiedades libres de la línea (hasta 20; no en el transporte de carga). Solo en facturas.
     attr_accessor :properties
 
+    # Atajo del IVA: `\"vat\": 19` es lo mismo que `\"taxes\": [{\"code\": \"01\", \"rate\": 19}]` (19, 5 o 0). Se suma a los demás impuestos de `taxes`; no mandes el IVA en los dos. Solo al crear: la respuesta lo trae en `taxes`.
+    attr_accessor :vat
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -95,7 +98,8 @@ module TrevolGenerado
         :'mandator' => :'mandator',
         :'consignment' => :'consignment',
         :'notary' => :'notary',
-        :'properties' => :'properties'
+        :'properties' => :'properties',
+        :'vat' => :'vat'
       }
     end
 
@@ -132,7 +136,8 @@ module TrevolGenerado
         :'mandator' => :'ItemMandator',
         :'consignment' => :'ItemConsignment',
         :'notary' => :'ItemNotary',
-        :'properties' => :'Array<ItemProperty>'
+        :'properties' => :'Array<ItemProperty>',
+        :'vat' => :'String'
       }
     end
 
@@ -261,6 +266,10 @@ module TrevolGenerado
           self.properties = value
         end
       end
+
+      if attributes.key?(:'vat')
+        self.vat = attributes[:'vat']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -303,7 +312,8 @@ module TrevolGenerado
           mandator == o.mandator &&
           consignment == o.consignment &&
           notary == o.notary &&
-          properties == o.properties
+          properties == o.properties &&
+          vat == o.vat
     end
 
     # @see the `==` method
@@ -315,7 +325,7 @@ module TrevolGenerado
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [product_id, code, description, unit, quantity, unit_price, taxes, discounts, charges, withholdings, free_of_charge, standard_code, brand, model, aiu, aiu_contract, income, mandator, consignment, notary, properties].hash
+      [product_id, code, description, unit, quantity, unit_price, taxes, discounts, charges, withholdings, free_of_charge, standard_code, brand, model, aiu, aiu_contract, income, mandator, consignment, notary, properties, vat].hash
     end
 
     # Builds the object from hash

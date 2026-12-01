@@ -56,7 +56,7 @@ module TrevolGenerado
     # El objeto del contrato AIU: solo en la línea A, y obligatorio en ella. Solo en facturas.
     attr_accessor :aiu_contract
 
-    # Mandatos (11): \"own\" (por defecto) o \"third_party\" (con `mandator`). Solo en facturas. Valores conocidos: `own`, `third_party`.
+    # Mandatos (11): \"own\" (por defecto) o \"third_party\" (con `mandator`). Solo en facturas.
     attr_accessor :income
 
     # El mandante de un ingreso para terceros. Solo en facturas.
@@ -70,6 +70,31 @@ module TrevolGenerado
 
     # Propiedades libres de la línea (hasta 20; no en el transporte de carga). Solo en facturas.
     attr_accessor :properties
+
+    # Atajo del IVA: `\"vat\": 19` es lo mismo que `\"taxes\": [{\"code\": \"01\", \"rate\": 19}]` (19, 5 o 0). Se suma a los demás impuestos de `taxes`; no mandes el IVA en los dos. Solo al crear: la respuesta lo trae en `taxes`.
+    attr_accessor :vat
+
+    class EnumAttributeValidator
+      attr_reader :datatype
+      attr_reader :allowable_values
+
+      def initialize(datatype, allowable_values)
+        @allowable_values = allowable_values.map do |value|
+          case datatype.to_s
+          when /Integer/i
+            value.to_i
+          when /Float/i
+            value.to_f
+          else
+            value
+          end
+        end
+      end
+
+      def valid?(value)
+        !value || allowable_values.include?(value)
+      end
+    end
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
@@ -94,7 +119,8 @@ module TrevolGenerado
         :'mandator' => :'mandator',
         :'consignment' => :'consignment',
         :'notary' => :'notary',
-        :'properties' => :'properties'
+        :'properties' => :'properties',
+        :'vat' => :'vat'
       }
     end
 
@@ -131,7 +157,8 @@ module TrevolGenerado
         :'mandator' => :'ItemMandator',
         :'consignment' => :'ItemConsignment',
         :'notary' => :'ItemNotary',
-        :'properties' => :'Array<ItemProperty>'
+        :'properties' => :'Array<ItemProperty>',
+        :'vat' => :'String'
       }
     end
 
@@ -177,6 +204,8 @@ module TrevolGenerado
 
       if attributes.key?(:'description')
         self.description = attributes[:'description']
+      else
+        self.description = nil
       end
 
       if attributes.key?(:'unit')
@@ -185,10 +214,14 @@ module TrevolGenerado
 
       if attributes.key?(:'quantity')
         self.quantity = attributes[:'quantity']
+      else
+        self.quantity = nil
       end
 
       if attributes.key?(:'unit_price')
         self.unit_price = attributes[:'unit_price']
+      else
+        self.unit_price = nil
       end
 
       if attributes.key?(:'taxes')
@@ -260,6 +293,10 @@ module TrevolGenerado
           self.properties = value
         end
       end
+
+      if attributes.key?(:'vat')
+        self.vat = attributes[:'vat']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -267,6 +304,18 @@ module TrevolGenerado
     def list_invalid_properties
       warn '[DEPRECATED] the `list_invalid_properties` method is obsolete'
       invalid_properties = Array.new
+      if @description.nil?
+        invalid_properties.push('invalid value for "description", description cannot be nil.')
+      end
+
+      if @quantity.nil?
+        invalid_properties.push('invalid value for "quantity", quantity cannot be nil.')
+      end
+
+      if @unit_price.nil?
+        invalid_properties.push('invalid value for "unit_price", unit_price cannot be nil.')
+      end
+
       invalid_properties
     end
 
@@ -274,7 +323,52 @@ module TrevolGenerado
     # @return true if the model is valid
     def valid?
       warn '[DEPRECATED] the `valid?` method is obsolete'
+      return false if @description.nil?
+      return false if @quantity.nil?
+      return false if @unit_price.nil?
+      income_validator = EnumAttributeValidator.new('String', ["own", "third_party", "unknown_default_open_api"])
+      return false unless income_validator.valid?(@income)
       true
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] description Value to be assigned
+    def description=(description)
+      if description.nil?
+        fail ArgumentError, 'description cannot be nil'
+      end
+
+      @description = description
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] quantity Value to be assigned
+    def quantity=(quantity)
+      if quantity.nil?
+        fail ArgumentError, 'quantity cannot be nil'
+      end
+
+      @quantity = quantity
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] unit_price Value to be assigned
+    def unit_price=(unit_price)
+      if unit_price.nil?
+        fail ArgumentError, 'unit_price cannot be nil'
+      end
+
+      @unit_price = unit_price
+    end
+
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] income Object to be assigned
+    def income=(income)
+      validator = EnumAttributeValidator.new('String', ["own", "third_party", "unknown_default_open_api"])
+      unless validator.valid?(income)
+        fail ArgumentError, "invalid value for \"income\", must be one of #{validator.allowable_values}."
+      end
+      @income = income
     end
 
     # Checks equality by comparing each attribute.
@@ -302,7 +396,8 @@ module TrevolGenerado
           mandator == o.mandator &&
           consignment == o.consignment &&
           notary == o.notary &&
-          properties == o.properties
+          properties == o.properties &&
+          vat == o.vat
     end
 
     # @see the `==` method
@@ -314,7 +409,7 @@ module TrevolGenerado
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [product_id, code, description, unit, quantity, unit_price, taxes, discounts, charges, withholdings, free_of_charge, standard_code, brand, model, aiu, aiu_contract, income, mandator, consignment, notary, properties].hash
+      [product_id, code, description, unit, quantity, unit_price, taxes, discounts, charges, withholdings, free_of_charge, standard_code, brand, model, aiu, aiu_contract, income, mandator, consignment, notary, properties, vat].hash
     end
 
     # Builds the object from hash

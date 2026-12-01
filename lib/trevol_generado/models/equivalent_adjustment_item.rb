@@ -52,6 +52,9 @@ module TrevolGenerado
 
     attr_accessor :mandator
 
+    # Atajo del IVA: `\"vat\": 19` es lo mismo que `\"taxes\": [{\"code\": \"01\", \"rate\": 19}]` (19, 5 o 0). Se suma a los demás impuestos de `taxes`; no mandes el IVA en los dos. Solo al crear: la respuesta lo trae en `taxes`.
+    attr_accessor :vat
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -69,7 +72,8 @@ module TrevolGenerado
         :'brand' => :'brand',
         :'model' => :'model',
         :'income' => :'income',
-        :'mandator' => :'mandator'
+        :'mandator' => :'mandator',
+        :'vat' => :'vat'
       }
     end
 
@@ -100,7 +104,8 @@ module TrevolGenerado
         :'brand' => :'String',
         :'model' => :'String',
         :'income' => :'String',
-        :'mandator' => :'ItemMandator'
+        :'mandator' => :'ItemMandator',
+        :'vat' => :'String'
       }
     end
 
@@ -201,6 +206,10 @@ module TrevolGenerado
       if attributes.key?(:'mandator')
         self.mandator = attributes[:'mandator']
       end
+
+      if attributes.key?(:'vat')
+        self.vat = attributes[:'vat']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -237,7 +246,8 @@ module TrevolGenerado
           brand == o.brand &&
           model == o.model &&
           income == o.income &&
-          mandator == o.mandator
+          mandator == o.mandator &&
+          vat == o.vat
     end
 
     # @see the `==` method
@@ -249,7 +259,7 @@ module TrevolGenerado
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [product_id, code, description, unit, quantity, unit_price, taxes, discounts, charges, free_of_charge, standard_code, brand, model, income, mandator].hash
+      [product_id, code, description, unit, quantity, unit_price, taxes, discounts, charges, free_of_charge, standard_code, brand, model, income, mandator, vat].hash
     end
 
     # Builds the object from hash

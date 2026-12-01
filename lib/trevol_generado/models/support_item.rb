@@ -45,6 +45,9 @@ module TrevolGenerado
     # Fecha de la compra. Obligatoria en el acumulado semanal (entre 6 días antes de hoy y hoy); por operación no se informa.
     attr_accessor :purchase_date
 
+    # Atajo del IVA: `\"vat\": 19` es lo mismo que `\"taxes\": [{\"code\": \"01\", \"rate\": 19}]` (19, 5 o 0). Se suma a los demás impuestos de `taxes`; no mandes el IVA en los dos. Solo al crear: la respuesta lo trae en `taxes`.
+    attr_accessor :vat
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -58,7 +61,8 @@ module TrevolGenerado
         :'charges' => :'charges',
         :'withholdings' => :'withholdings',
         :'standard_code' => :'standard_code',
-        :'purchase_date' => :'purchase_date'
+        :'purchase_date' => :'purchase_date',
+        :'vat' => :'vat'
       }
     end
 
@@ -85,7 +89,8 @@ module TrevolGenerado
         :'charges' => :'Array<SupportItemCharge>',
         :'withholdings' => :'Array<SupportItemWithholding>',
         :'standard_code' => :'StandardCode',
-        :'purchase_date' => :'Date'
+        :'purchase_date' => :'Date',
+        :'vat' => :'String'
       }
     end
 
@@ -178,6 +183,10 @@ module TrevolGenerado
       if attributes.key?(:'purchase_date')
         self.purchase_date = attributes[:'purchase_date']
       end
+
+      if attributes.key?(:'vat')
+        self.vat = attributes[:'vat']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -255,7 +264,8 @@ module TrevolGenerado
           charges == o.charges &&
           withholdings == o.withholdings &&
           standard_code == o.standard_code &&
-          purchase_date == o.purchase_date
+          purchase_date == o.purchase_date &&
+          vat == o.vat
     end
 
     # @see the `==` method
@@ -267,7 +277,7 @@ module TrevolGenerado
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [code, description, unit, quantity, unit_price, taxes, discounts, charges, withholdings, standard_code, purchase_date].hash
+      [code, description, unit, quantity, unit_price, taxes, discounts, charges, withholdings, standard_code, purchase_date, vat].hash
     end
 
     # Builds the object from hash

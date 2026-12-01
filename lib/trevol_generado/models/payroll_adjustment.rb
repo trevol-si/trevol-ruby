@@ -92,6 +92,9 @@ module TrevolGenerado
 
     attr_accessor :updated_at
 
+    # La URL de cada archivo (la misma ruta `GET …/{id}/{archivo}`, con tu llave), o `null` mientras la DIAN no lo valida.
+    attr_accessor :file_urls
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -126,7 +129,8 @@ module TrevolGenerado
         :'dian' => :'dian',
         :'files' => :'files',
         :'created_at' => :'created_at',
-        :'updated_at' => :'updated_at'
+        :'updated_at' => :'updated_at',
+        :'file_urls' => :'file_urls'
       }
     end
 
@@ -174,7 +178,8 @@ module TrevolGenerado
         :'dian' => :'DianResult',
         :'files' => :'PayrollFiles',
         :'created_at' => :'Time',
-        :'updated_at' => :'Time'
+        :'updated_at' => :'Time',
+        :'file_urls' => :'PayrollFileUrls'
       }
     end
 
@@ -191,7 +196,7 @@ module TrevolGenerado
         :'type',
         :'predecessor',
         :'totals',
-        :'updated_at'
+        :'updated_at',
       ])
     end
 
@@ -352,6 +357,10 @@ module TrevolGenerado
       if attributes.key?(:'updated_at')
         self.updated_at = attributes[:'updated_at']
       end
+
+      if attributes.key?(:'file_urls')
+        self.file_urls = attributes[:'file_urls']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -405,7 +414,8 @@ module TrevolGenerado
           dian == o.dian &&
           files == o.files &&
           created_at == o.created_at &&
-          updated_at == o.updated_at
+          updated_at == o.updated_at &&
+          file_urls == o.file_urls
     end
 
     # @see the `==` method
@@ -417,7 +427,7 @@ module TrevolGenerado
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, object, environment, status, number, prefix, external_id, origin, cune, qr, issued_at, submission, type, predecessor, period, pay_period, currency, exchange_rate, notes, employee, payment, payment_dates, earnings, deductions, rounding, generation_place, employer, totals, dian, files, created_at, updated_at].hash
+      [id, object, environment, status, number, prefix, external_id, origin, cune, qr, issued_at, submission, type, predecessor, period, pay_period, currency, exchange_rate, notes, employee, payment, payment_dates, earnings, deductions, rounding, generation_place, employer, totals, dian, files, created_at, updated_at, file_urls].hash
     end
 
     # Builds the object from hash

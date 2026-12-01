@@ -23,7 +23,7 @@ module TrevolGenerado
     # El archivo de `GET /v1/reports/documents`, generado en segundo plano: hasta 366 días y 250.000 documentos. `202` con el `report_run`; cuando esté listo llega `report.ready` (o `report.failed`) y el archivo se pide con `GET /v1/report_runs/{id}/file` (dura 24 horas). Exige `Idempotency-Key`. Cualquier llave; no se cobra. Por empresa y ambiente: 2 en curso y 20 en 24 horas (429 con `limit: report_runs`).
     # @param report_run_input [ReportRunInput] 
     # @param [Hash] opts the optional parameters
-    # @option opts [String] :idempotency_key Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días).
+    # @option opts [String] :idempotency_key Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave.
     # @return [ReportRun]
     def create_report_run(report_run_input, opts = {})
       data, _status_code, _headers = create_report_run_with_http_info(report_run_input, opts)
@@ -34,7 +34,7 @@ module TrevolGenerado
     # El archivo de &#x60;GET /v1/reports/documents&#x60;, generado en segundo plano: hasta 366 días y 250.000 documentos. &#x60;202&#x60; con el &#x60;report_run&#x60;; cuando esté listo llega &#x60;report.ready&#x60; (o &#x60;report.failed&#x60;) y el archivo se pide con &#x60;GET /v1/report_runs/{id}/file&#x60; (dura 24 horas). Exige &#x60;Idempotency-Key&#x60;. Cualquier llave; no se cobra. Por empresa y ambiente: 2 en curso y 20 en 24 horas (429 con &#x60;limit: report_runs&#x60;).
     # @param report_run_input [ReportRunInput] 
     # @param [Hash] opts the optional parameters
-    # @option opts [String] :idempotency_key Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días).
+    # @option opts [String] :idempotency_key Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave.
     # @return [Array<(ReportRun, Integer, Hash)>] ReportRun data, response status code and response headers
     def create_report_run_with_http_info(report_run_input, opts = {})
       if @api_client.config.debugging

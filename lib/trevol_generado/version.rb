@@ -11,5 +11,5 @@ Generator version: 7.26.0
 =end
 
 module TrevolGenerado
-  VERSION = '0.7.0'
+  VERSION = '0.8.0'
 end

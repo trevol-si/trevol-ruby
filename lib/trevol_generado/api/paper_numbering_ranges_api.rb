@@ -23,7 +23,7 @@ module TrevolGenerado
     # Registra la numeración de talonario o de papel que autorizó la DIAN, con lo que dice la autorización. Con ella, la factura de papel (03) de producción encuentra su numeración por el prefijo del papel. No se cruza con otra del mismo prefijo; a lo sumo 20 vigentes. Solo producción, llave de escritura e `Idempotency-Key`.
     # @param paper_numbering_range_input [PaperNumberingRangeInput] 
     # @param [Hash] opts the optional parameters
-    # @option opts [String] :idempotency_key Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días).
+    # @option opts [String] :idempotency_key Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave.
     # @return [PaperNumberingRange]
     def create_paper_numbering_range(paper_numbering_range_input, opts = {})
       data, _status_code, _headers = create_paper_numbering_range_with_http_info(paper_numbering_range_input, opts)
@@ -34,7 +34,7 @@ module TrevolGenerado
     # Registra la numeración de talonario o de papel que autorizó la DIAN, con lo que dice la autorización. Con ella, la factura de papel (03) de producción encuentra su numeración por el prefijo del papel. No se cruza con otra del mismo prefijo; a lo sumo 20 vigentes. Solo producción, llave de escritura e &#x60;Idempotency-Key&#x60;.
     # @param paper_numbering_range_input [PaperNumberingRangeInput] 
     # @param [Hash] opts the optional parameters
-    # @option opts [String] :idempotency_key Obligatoria: 1 a 255 caracteres ASCII visibles, única por pedido (7 días).
+    # @option opts [String] :idempotency_key Opcional (1 a 255 ASCII visibles, 7 días). Sin ella, un documento usa su &#x60;external_id&#x60; como clave.
     # @return [Array<(PaperNumberingRange, Integer, Hash)>] PaperNumberingRange data, response status code and response headers
     def create_paper_numbering_range_with_http_info(paper_numbering_range_input, opts = {})
       if @api_client.config.debugging

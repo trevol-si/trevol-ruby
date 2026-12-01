@@ -69,6 +69,9 @@ module TrevolGenerado
 
     attr_accessor :updated_at
 
+    # La URL de cada archivo (la misma ruta `GET …/{id}/{archivo}`, con tu llave), o `null` mientras la DIAN no lo valida.
+    attr_accessor :file_urls
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -92,7 +95,8 @@ module TrevolGenerado
         :'already_registered_elsewhere' => :'already_registered_elsewhere',
         :'tacit' => :'tacit',
         :'created_at' => :'created_at',
-        :'updated_at' => :'updated_at'
+        :'updated_at' => :'updated_at',
+        :'file_urls' => :'file_urls'
       }
     end
 
@@ -129,7 +133,8 @@ module TrevolGenerado
         :'already_registered_elsewhere' => :'Boolean',
         :'tacit' => :'Boolean',
         :'created_at' => :'Time',
-        :'updated_at' => :'Time'
+        :'updated_at' => :'Time',
+        :'file_urls' => :'RadianEventFileUrls'
       }
     end
 
@@ -142,7 +147,7 @@ module TrevolGenerado
         :'cude',
         :'issued_at',
         :'claim',
-        :'updated_at'
+        :'updated_at',
       ])
     end
 
@@ -255,6 +260,10 @@ module TrevolGenerado
       if attributes.key?(:'updated_at')
         self.updated_at = attributes[:'updated_at']
       end
+
+      if attributes.key?(:'file_urls')
+        self.file_urls = attributes[:'file_urls']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -297,7 +306,8 @@ module TrevolGenerado
           already_registered_elsewhere == o.already_registered_elsewhere &&
           tacit == o.tacit &&
           created_at == o.created_at &&
-          updated_at == o.updated_at
+          updated_at == o.updated_at &&
+          file_urls == o.file_urls
     end
 
     # @see the `==` method
@@ -309,7 +319,7 @@ module TrevolGenerado
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, object, environment, status, event_code, number, prefix, external_id, origin, cude, issued_at, invoice, claim, software, provider, dian, already_registered, already_registered_elsewhere, tacit, created_at, updated_at].hash
+      [id, object, environment, status, event_code, number, prefix, external_id, origin, cude, issued_at, invoice, claim, software, provider, dian, already_registered, already_registered_elsewhere, tacit, created_at, updated_at, file_urls].hash
     end
 
     # Builds the object from hash

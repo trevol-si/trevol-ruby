@@ -19,7 +19,7 @@ class FragmentosTest < Minitest::Test
   LLAVE_ADMINISTRACION = "tva_test_#{'c4' * 32}"
 
   def test_la_estructura
-    assert_equal 180, OPERACIONES.size # 0.4.0: + 19; 0.6.0: + 2 (el PDF de la DIAN)
+    assert_equal 187, OPERACIONES.size # 0.4.0: + 19; 0.6.0: + 2 (el PDF de la DIAN); 0.8.0: + 7 (los atajos de la factura y de RADIAN)
     assert_equal 10, DE_CUENTA.size
     assert_empty DE_CUENTA - OPERACIONES
     assert_equal OPERACIONES, Dir.children(PROGRAMAS).grep(/\.rb\z/).map { |f| File.basename(f, '.rb') }.sort

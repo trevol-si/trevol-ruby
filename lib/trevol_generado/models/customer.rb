@@ -20,7 +20,7 @@ module TrevolGenerado
 
     attr_accessor :final_consumer
 
-    # Tipo de documento (tabla 13.2.1 de la DIAN): 13 CC, 31 NIT, 22 CE, 41 PA…
+    # Tipo de documento (tabla 13.2.1 de la DIAN): 13 CC, 31 NIT, 22 CE, 41 PA… También su nombre: `rc` (11), `ti` (12), `cc` (13), `te` (21), `ce` (22), `nit` (31), `passport` (41), `foreign_id` (42), `pep` (47), `ppt` (48), `foreign_nit` (50), `nuip` (91).
     attr_accessor :document_type
 
     # Sin DV ni puntos; el DV lo calcula Trevol.

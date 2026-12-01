@@ -15,6 +15,8 @@ module Trevol
     ESTADOS_REINTENTABLES = [429, 500, 502, 503, 504].freeze
     CODES_EN_CURSO = %w[request_in_progress previous_event_pending].freeze
     PROBLEMA = 'application/problem+json'
+    # El prefijo de la Idempotency-Key que genera el SDK (la de la persona nunca se toca).
+    PREFIJO_CLAVE = 'trevol-sdk:'
     ACCEPT = {
       'pdf' => "application/pdf, #{PROBLEMA}", 'xml' => "application/xml, #{PROBLEMA}", 'zip' => "application/zip, #{PROBLEMA}",
       'png' => "image/png, #{PROBLEMA}", # el logo de la empresa (0.4.0)
@@ -151,7 +153,9 @@ module Trevol
       if op && op[:idempotente]
         dada = env.request_headers['Idempotency-Key']
         if dada.nil?
-          clave = @o.uuid.call
+          # La automática lleva el prefijo `trevol-sdk:`: el servidor, al verlo en la creación de un documento con `external_id`, usa el
+          # `external_id` como clave, y así un reintento después de reiniciar el proceso (otra clave automática) repite el mismo documento en vez de un 409.
+          clave = PREFIJO_CLAVE + @o.uuid.call
         else
           self.class.validar_clave(dada)
           clave = dada
